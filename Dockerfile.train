@@ -1,12 +1,8 @@
-FROM <base imagae>
 
-# TODO: Set a working directory
-
-# TODO: Copy the requirements.txt file to the working directory
-
-# TODO: Install the Python dependencies
-
-# TODO: Copy the training script (train.py) to the working directory
-
-# TODO: Run the training script that generates the model
-CMD [...]
+FROM python:3.9-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+RUN mkdir -p /app/models
+COPY train.py .
+CMD ["python", "/app/train.py"]
